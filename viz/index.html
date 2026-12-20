@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mini-llm</title>
+  <link rel="stylesheet" href="/assets/app.css?v=nochat1">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <button id="params" class="badge" type="button" title="Learned weights">116</button>
+      <div>
+        <h1>mini-llm</h1>
+        <p id="blurb">One decoder block, every operation visible.</p>
+      </div>
+    </div>
+    <div class="modes" role="tablist" aria-label="Run mode">
+      <button type="button" data-mode="intro" role="tab" aria-selected="true">Intro</button>
+      <button type="button" data-mode="lesson" role="tab" aria-selected="false">Lesson</button>
+      <button type="button" data-mode="forward" role="tab" aria-selected="false">Forward</button>
+      <button type="button" data-mode="train" role="tab" aria-selected="false">Train</button>
+      <button type="button" data-mode="generate" role="tab" aria-selected="false">Generate</button>
+      <button type="button" data-mode="flow" role="tab" aria-selected="false">Flow</button>
+    </div>
+  </header>
+  <div id="toolbar" class="toolbar"></div>
+  <p id="error" class="error" hidden></p>
+  <div class="workspace">
+    <nav id="pipeline" class="pipeline" aria-label="Modules"></nav>
+    <main class="stage-wrap">
+      <div id="chips" class="chips" role="group" aria-label="Token position"></div>
+      <section id="stage" class="stage" aria-live="polite"></section>
+    </main>
+    <aside class="side">
+      <div id="explain" class="explain"></div>
+    </aside>
+  </div>
+  <dialog id="weights">
+    <form method="dialog">
+      <div class="dialog-head">
+        <h2>Learned weights</h2>
+        <button type="submit" value="close">Close</button>
+      </div>
+      <p id="weight-total" class="quiet"></p>
+      <div id="weight-rows"></div>
+    </form>
+  </dialog>
+  <script src="/assets/visuals.js?v=nochat1"></script>
+  <script src="/assets/app.js?v=nochat1"></script>
+</body>
+</html>
